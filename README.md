@@ -491,7 +491,7 @@ If you found this project helpful or interesting:
 
 <div align="center">
 
-### Made with ❤️ by Ghazi & Paras from TechDaDan
+### Made with ❤️ by Ghazi & Paras
 
 **Happy Building! 🤖✨**
 
