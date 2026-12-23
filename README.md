@@ -137,13 +137,8 @@ Pin 8: Right Eyelid Servo
 - `Servo.h` library (included with Arduino IDE)
 
 ### Python Dependencies
-```bash
-Python 3.7+
-pygame
-opencv-python
-mediapipe
-pyserial
-```
+- Python 3.10 (the version pinned in `requirements.txt`)
+- Pinned packages: `opencv-python`, `mediapipe`, `pygame`, `pyserial`, `numpy` (see [`requirements.txt`](requirements.txt))
 
 ---
 
@@ -151,13 +146,13 @@ pyserial
 
 ### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/yourusername/robot-eyes-controller.git
-cd robot-eyes-controller
+git clone https://github.com/TechDaDan/ai-gamepad-gesture-eyes.git
+cd ai-gamepad-gesture-eyes
 ```
 
 ### Step 2: Arduino Setup
 
-1. Open `robot_eyes_controller.ino` in Arduino IDE
+1. Open `New_Eyes/New_Eyes.ino` in Arduino IDE
 2. Select your Arduino board: **Tools → Board → Arduino Uno/Nano**
 3. Select the correct COM port: **Tools → Port → (Your Arduino Port)**
 4. Upload the code: Click the **Upload** button (→)
@@ -185,13 +180,7 @@ pip install pygame opencv-python mediapipe pyserial
 pip install -r requirements.txt
 ```
 
-**Create a `requirements.txt` file with:**
-```
-pygame>=2.0.0
-opencv-python>=4.5.0
-mediapipe>=0.8.0
-pyserial>=3.5
-```
+**The repository already ships a [`requirements.txt`](requirements.txt)** with the tested versions (`opencv-python 4.8.1.78`, `mediapipe 0.10.7`, `pygame 2.5.2`, `pyserial 3.5`, `numpy 1.24.3`), so Option 2 above is the recommended install.
 
 ### Step 4: Hardware Assembly
 
@@ -210,7 +199,7 @@ pyserial>=3.5
 1. **Power on** Arduino and ensure servos are connected
 2. **Run the Python controller**:
 ```bash
-python servo_controller.py
+python Py_New.py
 ```
 
 3. The system will **auto-detect** your Arduino and initialize all components
@@ -283,7 +272,7 @@ Once running, you'll see this menu:
 
 ### Adjusting Servo Limits
 
-Edit `servo_limits` in `servo_controller.py`:
+Edit `servo_limits` in `Py_New.py`:
 
 ```python
 self.servo_limits = {
@@ -398,19 +387,11 @@ Arduino → Python: "MODE:1\n"
 ## 🎨 Project Structure
 
 ```
-robot-eyes-controller/
-├── arduino/
-│   └── robot_eyes_controller.ino    # Arduino firmware
-├── python/
-│   └── servo_controller.py          # Main Python controller
-├── docs/
-│   ├── wiring_diagram.png           # Connection guide
-│   ├── assembly_guide.pdf           # 3D printed parts assembly
-│   └── calibration.md               # Servo calibration guide
-├── examples/
-│   ├── custom_gestures.py           # Add your own gestures
-│   └── autonomous_behaviors.py      # Create custom states
-├── LICENSE
+ai-gamepad-gesture-eyes/
+├── New_Eyes/
+│   └── New_Eyes.ino      # Arduino firmware (7 servos, mode button, serial protocol)
+├── Py_New.py             # Main Python controller (auto, gamepad, hand tracking, serial)
+├── requirements.txt      # Pinned Python dependencies
 └── README.md
 ```
 
@@ -438,7 +419,7 @@ We welcome contributions! Here's how you can help:
 
 ## 📝 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License.
 
 ---
 
